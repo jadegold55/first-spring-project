@@ -1,7 +1,5 @@
 package com.track.task.controller;
 
-import java.util.UUID;
-
 import org.springframework.context.support.DefaultMessageSourceResolvable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -27,9 +25,13 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(TaskNotFoundException.class)
     public ResponseEntity<ErrorDto> handleTaskNotFoundException(TaskNotFoundException ex) {
-        UUID taskNotFoundId = ex.getId();
-        String errorMessage = String.format("Task with ID '%s' not found", taskNotFoundId);
-        ErrorDto errorDto = new ErrorDto(errorMessage);
-        return new ResponseEntity<>(errorDto, HttpStatus.BAD_REQUEST);
+        ErrorDto errorDto = new ErrorDto(ex.getMessage());
+        return new ResponseEntity<>(errorDto, HttpStatus.NOT_FOUND);
+    }
+
+    @ExceptionHandler(Exception.class)
+    public ResponseEntity<ErrorDto> handleGenericException(Exception ex) {
+        ErrorDto errorDto = new ErrorDto("An unexpected error occurred");
+        return new ResponseEntity<>(errorDto, HttpStatus.INTERNAL_SERVER_ERROR);
     }
 }

@@ -37,11 +37,6 @@ public class TaskServiceImpl implements TaskService {
     }
 
     @Override
-    public Task getTask(UUID id) {
-        return taskRepository.findById(id).orElseThrow(() -> new TaskNotFoundException(id));
-    }
-
-    @Override
     public Task updateTask(UUID id, UpdateTaskRequest request) {
         Task task = taskRepository.findById(id).orElseThrow(() -> new TaskNotFoundException(id));
         task.setTitle(request.title());
@@ -51,11 +46,6 @@ public class TaskServiceImpl implements TaskService {
         task.setPriority(request.priority());
         task.setUpdated(Instant.now());
         return taskRepository.save(task);
-    }
-
-    @Override
-    public void deleteTask(UUID id) {
-        taskRepository.deleteById(id);
     }
 
 }

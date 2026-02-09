@@ -14,10 +14,6 @@ public interface TaskService {
 
     List<Task> getAllTasks();
 
-    Task getTask(UUID id);
-
     Task updateTask(UUID id, UpdateTaskRequest request);
-
-    void deleteTask(UUID id);
 
 }
